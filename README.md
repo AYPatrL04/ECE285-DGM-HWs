@@ -2,21 +2,16 @@
 
 ## Environment setup
 
-Tested with Python 3.12, PyTorch 2.13.0, TorchVision 0.28.0, and CUDA 13.2 on Linux
-with an NVIDIA RTX 5080.
+Install `torch` and `torchvision` in your Python environment using the
+[PyTorch installation selector](https://pytorch.org/get-started/locally/).
+Choose a CUDA build for GPU training.
 
 ```bash
-conda create -n vae python=3.12 -y
-conda activate vae
-python -m pip install torch==2.13.0 torchvision==0.28.0 --index-url https://download.pytorch.org/whl/cu132
-python -m pip install numpy pillow matplotlib pytorch-ignite==0.5.5 scipy jupyterlab ipykernel
-python -m ipykernel install --user --name vae --display-name "Python (vae)"
+python -m pip install numpy pillow matplotlib scipy pytorch-ignite jupyterlab ipykernel
 jupyter lab
 ```
 
-For other platforms, use the [PyTorch installation selector](https://pytorch.org/get-started/locally/).
-
-Select the `Python (vae)` kernel. Download and extract WikiArt, then set `data_dir`
+Select the kernel for this environment. Download and extract WikiArt, then set `data_dir`
 in the dataset cell to the directory containing its image folders. The default
 path is relative to the notebook:
 
